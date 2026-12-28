@@ -414,6 +414,7 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
 .bloom-track{display:flex;gap:22px;width:max-content;animation:drift 46s linear infinite}
 .bloom-win:hover .bloom-track,.bloom.paused .bloom-track{animation-play-state:paused}
 @keyframes drift{to{transform:translateX(calc(-50% - 11px))}}
+.bloom-win{width:100vw;margin-left:calc(-1*var(--bx,0px))}
 .fl{margin:0;flex:none;width:clamp(150px,17vw,200px);background:#fff;padding:9px 9px 12px;border-radius:6px;box-shadow:0 18px 30px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);rotate:var(--r);transition:rotate .5s cubic-bezier(.3,1.5,.5,1),scale .5s cubic-bezier(.3,1.5,.5,1),translate .5s cubic-bezier(.3,1.5,.5,1);cursor:pointer}
 .fl:nth-child(odd){translate:0 6px}.fl:nth-child(even){translate:0 -6px}
 .fl:hover,.fl:focus-visible{rotate:0deg;scale:1.08;translate:0 -10px;z-index:2;position:relative}
@@ -459,15 +460,14 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
   <div class="lt"><h1>Fun</h1><p>When I'm not designing money journeys, I'm usually somewhere between a boss fight and a nature trail. Here's a little of what keeps me curious.</p></div>
   <div>
     <div class="tabs" role="tablist" aria-label="Fun topics">
-      <button role="tab" id="t-side" aria-selected="true" aria-controls="p-side">Side projects</button>
-      <button role="tab" id="t-game" aria-selected="false" aria-controls="p-game" tabindex="-1">Gaming</button>
+      <button role="tab" id="t-game" aria-selected="true" aria-controls="p-game">Gaming</button>
       <button role="tab" id="t-out" aria-selected="false" aria-controls="p-out" tabindex="-1">Outdoors</button>
     </div>
-    <div class="panel wide" role="tabpanel" id="p-side" aria-labelledby="t-side">
+    <div class="panel wide" id="p-side" hidden aria-hidden="true">
       <p class="tx">Products I design on my own time, where I get to write the brief and make every call.</p>
       <div class="grid" id="funside"></div>
     </div>
-    <div class="panel wide" role="tabpanel" id="p-game" aria-labelledby="t-game" hidden>
+    <div class="panel wide" role="tabpanel" id="p-game" aria-labelledby="t-game">
       <p class="tx">Offline, I'm usually losing to the same Elden Ring boss. Patience, spotting patterns and trying again: it turns out that's good design practice too.<br><br>So I built a small one you can play below. Dodge the boss is an endless survival game inspired by Elden Ring: pick a Knight, Ranger or Mystic and face the Fell Warden. It stalks you around the arena, charges and swipes, while slams, sweeps and fireballs rain down. Roll through attacks while you're invincible, then strike back with sword, bow or sorcery. Fell it and it rises again, stronger. Your best time and kills for each class are saved. Go on, see how long you survive.</p>
       <div class="dgx">
         <div class="dghd"><h3>Dodge the boss</h3><p>Move with WASD or the arrow keys, attack with J, roll with Space, heal with F. On touch: drag to move, tap to roll, and use the Attack button.</p></div>
@@ -490,6 +490,9 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
 </section>
 </div>
 
+<script>
+(()=>{const w=document.querySelector('.bloom-win');if(!w)return;const b=w.parentElement;const f=()=>{const r=b.getBoundingClientRect();if(r.width)w.style.setProperty('--bx',r.left+'px')};new ResizeObserver(f).observe(b);addEventListener('resize',f)})();
+</script>
 <style>
 .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--mute);padding:8px 0 16px;min-height:44px}
 .back:hover{color:var(--ink)}
@@ -1023,7 +1026,7 @@ const CS={
  steps:[["Define the loop","Snap, identify, share and discover as one loop."],["Blend three modes","A social feed, a world map and flower identification in one app."],["Mock up the UI","Early mockups of the map and the feed."]],
  feats:[["What's blooming near you","A living map of flowers people have shared, around the corner or across the world.","bl1"]]}
 };
-const all=[...P,...Q].filter(p=>!p.nda&&!p.lock);
+const all=P.filter(p=>!p.nda&&!p.lock);
 const cpg=document.getElementById("casepage");
 const nxa=`<svg viewBox="0 0 12 12"><path d="M3 9l6-6M4 3h5v5"/></svg>`;
 
