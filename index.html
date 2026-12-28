@@ -472,10 +472,10 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
     <div class="panel wide" role="tabpanel" id="p-game" aria-labelledby="t-game">
       <p class="tx">Offline, I'm usually losing to the same Elden Ring boss. Patience, spotting patterns and trying again: it turns out that's good design practice too.<br><br>So I built a small one you can play below. Dodge the boss is an endless survival game inspired by Elden Ring: pick a Knight, Ranger or Mystic and face the Fell Warden. It stalks you around the arena, charges and swipes, while slams, sweeps and fireballs rain down. Roll through attacks while you're invincible, then strike back with sword, bow or sorcery. Every boss has its own pattern to learn, and each class has a special move it can use twice per boss. Fell it and it rises again in a new form and a new arena, from the Castle Hall and the Catacombs to the Dead Woods, the Labyrinth and the Molten Depths. Your best time and kills for each class are saved. Go on, see how long you survive.</p>
       <div class="dgx">
-        <div class="dghd"><h3>Dodge the boss</h3><p id="dgHint">Move with WASD or the arrow keys, attack with J, roll with Space, heal with F. On touch: drag to move, tap to roll, and use the Attack button.</p></div>
+        <div class="dghd"><h3>Dodge the boss</h3><button type="button" class="dgfsb" id="dgFs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Play fullscreen</span></button><p id="dgHint">Move with WASD or the arrow keys, attack with J, roll with Space, heal with F. On touch: drag to move, tap to roll, and use the Attack button.</p></div>
         <div class="dg" id="dgWrap">
           <canvas id="dg" tabindex="0" aria-label="Boss fight arena. Use WASD or arrow keys to move, J to attack, Space to roll, F to heal."></canvas>
-          <div class="dgov" id="dgOv"></div>
+          <div class="dgov" id="dgOv"></div><div class="dgpad" id="dgPad" hidden><div class="dgjz" aria-label="Movement joystick"><div class="dgjb"><div class="dgjk"></div></div></div><div class="dgbt"><button type="button" class="pb pb-atk" data-act="attack" aria-label="Attack"><svg viewBox="0 0 24 24"><path d="M5 19l9-9M14 4l6 6-4 1-3-3 1-4zM4 16l4 4M3 21l2-2"/></svg></button><button type="button" class="pb pb-roll" data-act="roll" aria-label="Roll"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button><button type="button" class="pb pb-sp" data-act="special" aria-label="Special move"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.8L21 9.5l-4.8 4.3 1.3 6.2L12 17l-5.5 3 1.3-6.2L3 9.5l6.4-.7z"/></svg><b id="pbSp">2</b></button><button type="button" class="pb pb-fl" data-act="heal" aria-label="Drink a flask"><svg viewBox="0 0 24 24"><path d="M10 3h4M10 3v5L6 15a5 5 0 0 0 4.4 7h3.2A5 5 0 0 0 18 15l-4-7V3"/><path d="M7.5 15h9"/></svg><b id="pbFl">3</b></button></div></div><button type="button" class="dgfsx" id="dgFsX" aria-label="Exit fullscreen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div class="dgb"><button type="button" id="dgAtk">Attack</button><button type="button" id="dgSp">Special</button><button type="button" id="dgRoll">Roll</button><button type="button" id="dgFlask">Flask</button></div>
         <p class="dgcr">Pixel sprites: 32rogues by Seth Boyles.</p>
@@ -845,6 +845,55 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
 @media(max-width:760px){.dgst{grid-template-columns:1fr 1fr}.dgk{grid-template-columns:1fr}}
 @media(max-width:420px){.dgst{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.dgkb.wait{animation:none}}
+
+.dgch2{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.dgch2 .dgch{margin:0}
+.dgseg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.dgseg button{font:inherit;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.6);background:none;border:0;border-radius:999px;padding:7px 14px;min-height:34px;cursor:pointer}
+.dgseg button[aria-selected=true]{background:#e8c766;color:#1a1710}
+.dgseg button:focus-visible{outline:2px solid #e8c766;outline-offset:2px}
+.dgtc{width:min(100%,560px);text-align:left}
+.dgtc[hidden],.dgctl[hidden]{display:none}
+.dgtg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dgti{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px;display:grid;gap:4px}
+.dgtic{width:40px;height:40px;color:#e8c766}.dgtic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4}
+.dgti b{font-size:14px;color:#ecece6}.dgti small{font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.65)}
+.dgtb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.dgtb span{display:grid;justify-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.6);text-align:center;line-height:1.3}
+.dgpb{font-style:normal;font-weight:700;font-size:13px;color:#ecece6;background:#2a2930;border:1.5px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 0;width:100%;text-align:center}
+.dgtn{font-size:12px!important;margin-top:8px!important;text-align:center;max-width:none!important}
+@media(max-width:420px){.dgtg{grid-template-columns:1fr}.dgtb{grid-template-columns:1fr 1fr}}
+
+.dghd{align-items:center}
+.dgfsb{font:inherit;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);margin-left:auto;order:3}
+.dgfsb:hover{background:var(--line)}.dgfsb svg,.dgfsx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dgfsb:focus-visible,.dgfsx:focus-visible,.pb:focus-visible{outline:2px solid #e8c766;outline-offset:2px}
+.dgfsx{display:none}
+.dg.dgfs{position:fixed;inset:0;z-index:9999;border-radius:0;width:100vw;height:100vh;height:100dvh;touch-action:none;background:#000}
+.dg.dgfs>canvas{height:100%!important}
+.dg.dgfs .dgov{max-height:100dvh}
+.dg.dgfs .dgfsx{display:grid;place-items:center;position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;margin-left:-20px;z-index:5;width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
+.dg.dgfs .dgfsx svg{width:18px;height:18px}
+html.dgfs-lock,html.dgfs-lock body{overflow:hidden;overscroll-behavior:none}
+.dgpad{grid-area:1/1;position:relative;z-index:2;pointer-events:none;touch-action:none;-webkit-user-select:none;user-select:none}
+.dgpad[hidden]{display:none}
+.dgjz{position:absolute;left:0;top:18%;bottom:0;width:50%;pointer-events:auto;touch-action:none}
+.dgjb{position:absolute;left:max(70px,calc(env(safe-area-inset-left) + 70px));top:calc(100% - 76px);width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.28);box-shadow:inset 0 0 18px rgba(0,0,0,.35);opacity:.55;transition:opacity .2s}
+.dgjb.on{opacity:1}
+.dgjk{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.dgbt{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:170px;height:170px;pointer-events:none}
+.pb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,10,14,.42);border:2px solid rgba(255,255,255,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);cursor:pointer;padding:0;transition:transform .08s,background .15s;-webkit-tap-highlight-color:transparent}
+.pb svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pb.dn{transform:scale(.9);background:rgba(232,199,102,.55)}
+.pb b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:#e8c766;color:#1a1710;font:800 11px/20px Manrope,sans-serif;text-align:center;padding:0 4px}
+.pb.off{opacity:.38}
+.pb-atk{right:0;bottom:0;width:78px;height:78px;border-color:rgba(255,215,120,.85);background:rgba(120,70,10,.38)}
+.pb-roll{right:92px;bottom:2px;width:56px;height:56px}
+.pb-sp{right:70px;bottom:68px;width:54px;height:54px;border-color:rgba(160,210,255,.8)}
+.pb-fl{right:6px;bottom:96px;width:48px;height:48px;border-color:rgba(140,230,160,.8)}
+@media (max-height:420px){.dgbt{transform:scale(.88);transform-origin:100% 100%}}
+@media (hover:none),(pointer:coarse){.dgb{display:none!important}}
+@media(max-width:560px){.dgfsb span{display:none}.dgfsb{padding:9px 11px}}
 </style>
 <div id="casepage" hidden></div>
 
@@ -1214,7 +1263,7 @@ const drawEnv=(env,t,al)=>{ctx.save();ctx.globalAlpha=al;ctx.imageSmoothingEnabl
  ctx.restore()};
 let W=0,H=0,DPR=1,S=null,cls="knight",raf=0,last=0,keys={},best={};
 try{best=JSON.parse(localStorage.getItem("bk-dodge")||"{}")||{}}catch(e){}
-const size=()=>{const r=wrap.getBoundingClientRect();W=Math.max(300,r.width);H=Math.round(Math.min(480,Math.max(360,W*.6)));DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+"px";ctx.setTransform(DPR,0,0,DPR,0,0);if(!S){if(!ov.innerHTML.trim())idle();else draw()}};
+const size=()=>{const r=wrap.getBoundingClientRect(),fs=wrap.classList.contains("dgfs");W=fs?window.innerWidth:Math.max(300,r.width);H=fs?window.innerHeight:Math.round(Math.min(480,Math.max(360,W*.6)));DPR=Math.min(2,window.devicePixelRatio||1);cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+"px";ctx.setTransform(DPR,0,0,DPR,0,0);if(!S){if(!ov.innerHTML.trim())idle();else draw()}};
 const ro=new ResizeObserver(size);ro.observe(wrap);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const BR=40;
@@ -1298,9 +1347,10 @@ const loop=now=>{const dt=Math.min(.033,(now-last)/1000);last=now;if(!cv.offsetP
 const update=dt=>{if(!S)return;const c=CL[cls],p=S.p;
  if(S.dead){S.deadT=(S.deadT||0)+dt;S.emb=S.emb.filter(e=>{e.x+=e.vx*dt;e.y+=e.vy*dt;e.l-=dt;return e.l>0});return}
  S.t+=dt;S.ifr=Math.max(0,S.ifr-dt);S.hurt=Math.max(0,S.hurt-dt);S.shake=Math.max(0,S.shake-dt);S.cd=Math.max(0,S.cd-dt);S.swing=Math.max(0,S.swing-dt);S.atkT=Math.max(0,(S.atkT||0)-dt);S.nova=Math.max(0,(S.nova||0)-dt);if(S.whirl>0){S.whirl-=dt;S.whk-=dt;if(S.whk<=0){S.whk=.15;const q=bc();if(Math.hypot(q.x-S.p.x,q.y-S.p.y)<CL.knight.a.rng+bR()+28)hurtBoss(9)}}S.msgT=Math.max(0,S.msgT-dt);
- const held=a=>KB[a].some(k=>keys[k]);if(held("attack"))attack();
+ const held=a=>KB[a].some(k=>keys[k]);if(held("attack")||padAtk)attack();
  let dx=(held("right")?1:0)-(held("left")?1:0),dy=(held("down")?1:0)-(held("up")?1:0);
  if(ptr.on){const vx=ptr.x-p.x,vy=ptr.y-p.y;if(Math.hypot(vx,vy)>8){dx=vx;dy=vy}}
+ if(joy.on&&Math.hypot(joy.x,joy.y)>.18){dx=joy.x;dy=joy.y}
  const m=Math.hypot(dx,dy);if(m){dx/=m;dy/=m;if(S.roll<=0){S.rdx=dx;S.rdy=dy}}
  S.mv=m>0;if(m)S.wt=(S.wt||0)+dt;
  if(S.roll>0){S.roll-=dt;p.x+=S.rdx*c.sp*c.roll*dt;p.y+=S.rdy*c.sp*c.roll*dt}else{const sl=S.swing>0?.45:1;p.x+=dx*c.sp*sl*dt;p.y+=dy*c.sp*sl*dt;S.st=Math.min(c.st,S.st+(m?22:34)*dt)}
@@ -1369,7 +1419,7 @@ const draw=()=>{ctx.save();if(S&&S.shake>0)ctx.translate(rnd(-4,4)*S.shake*10,rn
   if(S.ifr>0){ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=2;ctx.beginPath();ctx.arc(p.x,p.y,p.r+5,0,7);ctx.stroke()}}
  ctx.restore();
  bar(16,16,Math.min(220,W*.4),9,S.hp/c.hp,"#c0262d");bar(16,30,Math.min(220,W*.4)*c.st/110,6,S.st/c.st,"#2fae5a");
- ctx.fillStyle="#ecece6";ctx.font="600 13px Manrope,sans-serif";ctx.fillText("Flasks "+"●".repeat(S.fl)+"○".repeat(c.f-S.fl),16,54);ctx.fillStyle="#9fd3ff";ctx.fillText(c.spn+" "+"◆".repeat(S.sp)+"◇".repeat(2-S.sp)+"  ("+kname(KB.special[0])+")",16,72);
+ ctx.fillStyle="#ecece6";ctx.font="600 13px Manrope,sans-serif";ctx.fillText("Flasks "+"●".repeat(S.fl)+"○".repeat(c.f-S.fl),16,54);ctx.fillStyle="#9fd3ff";ctx.fillText(c.spn+" "+"◆".repeat(S.sp)+"◇".repeat(2-S.sp)+(TOUCH?"":"  ("+kname(KB.special[0])+")"),16,72);
  ctx.textAlign="right";ctx.font="600 22px Fredoka,Manrope,sans-serif";ctx.fillText(Math.floor(S.t)+"s",W-16,32);ctx.font="600 12px Manrope,sans-serif";ctx.fillStyle="rgba(255,255,255,.55)";ctx.fillText("Felled "+S.kills+" · Best "+(best[cls]||0)+"s · "+c.n,W-16,50);
  const bw=Math.min(420,W*.66),bx=(W-bw)/2,by=H-22;ctx.textAlign="left";ctx.fillStyle="#ecece6";ctx.font="600 12px Manrope,sans-serif";ctx.fillText(BOSSN[b.lv%5]+(b.lv>=5?" "+["","II","III","IV","V"][Math.min(4,Math.floor(b.lv/5))]:""),bx,by-6);
  bar(bx,by,bw,6,b.hp/b.max,"#c9a227");
@@ -1377,16 +1427,40 @@ const draw=()=>{ctx.save();if(S&&S.shake>0)ctx.translate(rnd(-4,4)*S.shake*10,rn
  ctx.textAlign="left"};
 const cards=()=>Object.entries(CL).map(([k,c])=>`<button type="button" class="dgc${k===cls?" on":""}" data-k="${k}" style="--c:${c.c}"><img class="dgsp" src="${SPR[k]}" alt="" width="64" height="64"><b>${c.n}</b><span>${c.d}</span><i>Vigour<em style="width:${c.hp/1.4}%"></em></i><i>Endurance<em style="width:${c.st/1.2}%"></em></i><i>Agility<em style="width:${c.sp/2.05}%"></em></i><i>Weapon · ${c.a.n}</i><i>Special · ${c.spn} ×2</i><small>Best ${best[k]||0}s · ${best[k+"_k"]||0} felled</small></button>`).join("");
 const bind=()=>{ov.querySelectorAll(".dgc").forEach(b=>b.addEventListener("click",()=>{cls=b.dataset.k;ov.querySelectorAll(".dgc").forEach(x=>x.classList.toggle("on",x===b))}));ov.querySelector("#dgGo").addEventListener("click",()=>start(cls))};
+const TOUCH=matchMedia("(hover:none),(pointer:coarse)").matches;
+const TI={drag:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v8M24 34v8M6 24h8M34 24h8" stroke-linecap="round"/><path d="M24 4l-3 4h6zM24 44l-3-4h6zM4 24l4-3v6zM44 24l-4-3v6z" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="6" fill="currentColor" stroke="none" opacity=".9"/></svg>`,
+ tap:`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="5" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="11" opacity=".7"/><circle cx="24" cy="24" r="18" opacity=".35"/></svg>`};
+const touchHTML=()=>`<div class="dgtg"><div class="dgti"><span class="dgtic">${TI.drag}</span><b>Left thumb: joystick</b><small>Touch anywhere on the left side and drag to move.</small></div><div class="dgti"><span class="dgtic">${TI.tap}</span><b>Right thumb: actions</b><small>Attack, Roll, Special and Flask sit on the right, like a mobile shooter. Hold Attack to keep swinging.</small></div></div>
+<div class="dgtb"><span><i class="dgpb">Attack</i>Hit the boss</span><span><i class="dgpb">Special</i>Twice per boss</span><span><i class="dgpb">Roll</i>Invincible dodge</span><span><i class="dgpb">Flask</i>Heal</span></div><p class="dgtn">Tip: tap Play fullscreen and turn your phone sideways for the best view.</p>`;
 const STEPS=[["Watch the red","Red circles, bands and lanes are warnings. Get out of them before they fill.","#d23a3a"],["Roll through it","Rolling makes you invincible for a split second. Time it as the attack lands.","#e8c766"],["Strike back","Hit the boss when it's open. Each class has a special move you can use twice per boss.","#3fa9ff"],["Heal, then push on","Flasks heal you and refill every time a boss falls. Each fell opens a new arena.","#2fae5a"]];
-const onb=()=>{ov.hidden=false;ov.innerHTML=`<h3>How to play</h3><p>Survive for as long as you can. Five bosses, five arenas, each with its own attack pattern to learn. It gets harder every time one falls.</p><ol class="dgst">${STEPS.map((x,i)=>`<li style="--sc:${x[2]}"><b><i>${i+1}</i>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol><h4 class="dgch">Controls</h4><div class="dgctl">${ctlHTML()}</div><p class="dgtouch">On touch: drag to move, tap to roll, and use the Attack and Flask buttons.</p><button type="button" class="dgo" id="dgNext">Choose your class</button>`;bindCtl();try{localStorage.setItem("bk-dodge-onb","1")}catch(e){}ov.querySelector("#dgNext").addEventListener("click",()=>{rebinding=null;idle(true)});draw()};
+const onb=()=>{ov.hidden=false;ov.innerHTML=`<h3>How to play</h3><p>Survive for as long as you can. Five bosses, five arenas, each with its own attack pattern to learn. It gets harder every time one falls.</p><ol class="dgst">${STEPS.map((x,i)=>`<li style="--sc:${x[2]}"><b><i>${i+1}</i>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol><div class="dgch2"><h4 class="dgch">Controls</h4><div class="dgseg" role="tablist" aria-label="Control type"><button type="button" role="tab" data-m="key" aria-selected="${!TOUCH}">Keyboard</button><button type="button" role="tab" data-m="touch" aria-selected="${TOUCH}">Touch</button></div></div><div class="dgctl"${TOUCH?" hidden":""}>${ctlHTML()}</div><div class="dgtc"${TOUCH?"":" hidden"}>${touchHTML()}</div><button type="button" class="dgo" id="dgNext">Choose your class</button>`;bindCtl();ov.querySelectorAll(".dgseg button").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.m==="touch";ov.querySelectorAll(".dgseg button").forEach(x=>x.setAttribute("aria-selected",x===b));ov.querySelector(".dgctl").hidden=t;ov.querySelector(".dgtc").hidden=!t}));try{localStorage.setItem("bk-dodge-onb","1")}catch(e){}ov.querySelector("#dgNext").addEventListener("click",()=>{rebinding=null;idle(true)});draw()};
 const helpBtn=`<button type="button" class="dghelp" id="dgHelp">How to play & controls</button>`;
 const bindHelp=()=>{const h=ov.querySelector("#dgHelp");h&&h.addEventListener("click",onb)};
 let seenOnb=false;try{seenOnb=!!localStorage.getItem("bk-dodge-onb")}catch(e){}
 const idle=force=>{if(!seenOnb&&!force){seenOnb=true;onb();return}ov.hidden=false;ov.innerHTML=`<h3>Choose your class</h3><p>Fight the Fell Warden. Read the red warnings, roll through its charges and slams, and strike back when it's open. Fell it and it rises again, stronger.</p><div class="dgcs">${cards()}</div><button type="button" class="dgo" id="dgGo">Enter the arena</button>${helpBtn}`;bind();bindHelp();draw()};
 const showOver=(sc,pb,kl)=>{ov.hidden=false;ov.innerHTML=`<h3 class="fell">You died</h3><p>You lasted <b>${sc}s</b> as the ${CL[cls].n} and felled the Warden <b>${kl}</b> time${kl===1?"":"s"}${pb?". A new personal best!":"."} Best: ${best[cls]||sc}s.</p><div class="dgcs">${cards()}</div><button type="button" class="dgo" id="dgGo">Try again</button>${helpBtn}`;bind();bindHelp()};
 const ptr={on:false,x:0,y:0,t0:0};
+const pad=document.getElementById("dgPad"),jz=pad.querySelector(".dgjz"),jb=pad.querySelector(".dgjb"),jk=pad.querySelector(".dgjk");
+const joy={on:false,id:null,ox:0,oy:0,x:0,y:0};let padAtk=false;
+jz.addEventListener("pointerdown",e=>{e.preventDefault();joy.on=true;joy.id=e.pointerId;try{jz.setPointerCapture(e.pointerId)}catch(_){}const r=jz.getBoundingClientRect();joy.ox=e.clientX;joy.oy=e.clientY;jb.style.left=(e.clientX-r.left)+"px";jb.style.top=(e.clientY-r.top)+"px";jb.classList.add("on");joy.x=joy.y=0;jk.style.transform=""});
+jz.addEventListener("pointermove",e=>{if(!joy.on||e.pointerId!==joy.id)return;let dx=e.clientX-joy.ox,dy=e.clientY-joy.oy;const m=Math.hypot(dx,dy),R=46;if(m>R){dx*=R/m;dy*=R/m}joy.x=dx/R;joy.y=dy/R;jk.style.transform=`translate(${dx}px,${dy}px)`});
+const jend=e=>{if(e.pointerId!==joy.id)return;joy.on=false;joy.x=joy.y=0;jk.style.transform="";jb.classList.remove("on");jb.style.left="";jb.style.top=""};
+jz.addEventListener("pointerup",jend);jz.addEventListener("pointercancel",jend);
+pad.querySelectorAll("[data-act]").forEach(b=>{const a=b.dataset.act;b.addEventListener("pointerdown",e=>{e.preventDefault();b.classList.add("dn");try{navigator.vibrate&&navigator.vibrate(8)}catch(_){}
+  if(a==="attack"){padAtk=true;attack()}else if(a==="roll"){roll(joy.on?joy.x:0,joy.on?joy.y:0)}else if(a==="special")special();else if(a==="heal")flask()});
+ const up=()=>{b.classList.remove("dn");if(a==="attack")padAtk=false};b.addEventListener("pointerup",up);b.addEventListener("pointercancel",up);b.addEventListener("pointerleave",up);b.addEventListener("contextmenu",e=>e.preventDefault())});
+const syncPad=()=>{const show=!!(TOUCH&&S&&!S.dead&&ov.hidden);if(pad.hidden===show)pad.hidden=!show;if(show){const a=document.getElementById("pbSp"),f=document.getElementById("pbFl");if(a.textContent!=S.sp)a.textContent=S.sp;if(f.textContent!=S.fl)f.textContent=S.fl;pad.querySelector(".pb-sp").classList.toggle("off",S.sp<=0);pad.querySelector(".pb-fl").classList.toggle("off",S.fl<=0)}};setInterval(syncPad,150);
+/* fullscreen */
+const fsb=document.getElementById("dgFs"),fsx=document.getElementById("dgFsX");
+const setFs=on=>{wrap.classList.toggle("dgfs",on);document.documentElement.classList.toggle("dgfs-lock",on);fsb.setAttribute("aria-pressed",on);fsb.querySelector("span").textContent=on?"Exit fullscreen":"Play fullscreen";requestAnimationFrame(()=>{size();if(S&&!S.dead){S.p.x=Math.min(S.p.x,W-20);S.p.y=Math.min(S.p.y,H-20)}});cv.focus()};
+const goFs=async()=>{if(wrap.classList.contains("dgfs")){exitFs();return}setFs(true);try{if(wrap.requestFullscreen&&!document.fullscreenElement)await wrap.requestFullscreen({navigationUI:"hide"});else if(wrap.webkitRequestFullscreen)wrap.webkitRequestFullscreen()}catch(_){}try{TOUCH&&screen.orientation&&screen.orientation.lock&&await screen.orientation.lock("landscape")}catch(_){}};
+const exitFs=()=>{setFs(false);try{document.fullscreenElement&&document.exitFullscreen();screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(_){}};
+fsb.addEventListener("click",goFs);fsx.addEventListener("click",exitFs);
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&wrap.classList.contains("dgfs"))setFs(false)});
+window.addEventListener("resize",()=>{if(wrap.classList.contains("dgfs"))size()});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&wrap.classList.contains("dgfs")&&!rebinding)exitFs()});
 const pos=e=>{const r=cv.getBoundingClientRect();ptr.x=e.clientX-r.left;ptr.y=e.clientY-r.top};
-cv.addEventListener("pointerdown",e=>{if(!S||S.dead)return;pos(e);ptr.on=true;ptr.t0=performance.now();cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointerdown",e=>{if(!S||S.dead||TOUCH)return;pos(e);ptr.on=true;ptr.t0=performance.now();cv.setPointerCapture(e.pointerId)});
 cv.addEventListener("pointermove",e=>{if(ptr.on)pos(e)});
 cv.addEventListener("pointerup",e=>{if(!ptr.on)return;ptr.on=false;if(performance.now()-ptr.t0<180&&S)roll(ptr.x-S.p.x,ptr.y-S.p.y)});
 cv.addEventListener("pointercancel",()=>{ptr.on=false});
@@ -1417,7 +1491,7 @@ document.getElementById("dgFlask").addEventListener("click",()=>{flask();cv.focu
 size();
 }}
 /* fun tabs */
-const tabs=[...document.querySelectorAll('[role=tab]')];
+const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
 const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on});if(window.reveal)reveal(fnp)};
 tabs.forEach((b,i)=>{b.addEventListener("click",()=>pick(b));b.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];pick(n);n.focus()}})});
 /* boss */
