@@ -389,6 +389,7 @@ h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
 .panel[hidden]{display:none}
 .panel.wide{grid-template-columns:1fr}
 .panel .tx{margin:0;color:var(--mute);font-weight:500;line-height:1.75;max-width:52ch}
+#p-game>.tx{max-width:none}
 #funside{grid-template-columns:repeat(2,minmax(0,1fr))}
 .boss{background:#1d1e1c;color:#ecece6;border-radius:14px;padding:clamp(20px,3vw,32px);position:relative;overflow:hidden}
 .boss::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -1031,6 +1032,90 @@ html:not(.isdark) body::after{display:none}
 .dgsnd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.dgsnd .spk{fill:currentColor;stroke:none}
 .dgsnd .x{display:none}.dgsnd.off .x{display:block}.dgsnd.off .wv{display:none}.dgsnd.off{color:rgba(255,255,255,.6)}
 .dg.dgfs .dgsnd{top:max(64px,calc(env(safe-area-inset-top) + 54px));right:max(10px,env(safe-area-inset-right))}
+
+.bz .bzst{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+.bz .bzst div{border-radius:18px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.bz .bzst b{display:block;font:700 clamp(34px,4vw,50px)/1 Manrope,sans-serif;color:#fff;letter-spacing:-.02em}
+.bz .bzst span{display:block;margin-top:8px;color:rgba(255,255,255,.7);font-weight:500;font-size:15px}
+.bzk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.bzk div{padding:4px 2px}.bzk h3{display:flex;align-items:center;gap:10px;margin:14px 0 6px;font-size:18px;color:#fff}
+.bzk h3 i{width:12px;height:12px;border-radius:50%;background:var(--kc);flex:none}.bzk p{margin:0;color:rgba(255,255,255,.7);font-size:15px;line-height:1.6}
+.bzv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(24px,3vw,36px)}
+.bzt{position:relative;display:flex;flex-direction:column;gap:10px;min-height:250px;padding:18px;border-radius:20px;text-decoration:none;color:#fff;overflow:hidden;
+ background:radial-gradient(120% 80% at 100% 0%,color-mix(in srgb,var(--kc) 55%,transparent),transparent 60%),linear-gradient(180deg,#1b1c1a,#0f100e);border:1px solid rgba(255,255,255,.1);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.bzt:hover,.bzt:focus-visible{transform:translateY(-4px);border-color:var(--kc);outline:none}
+.bzl{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111;background:var(--kc);border-radius:99px;padding:4px 10px}
+.bzt q{font:700 clamp(17px,1.5vw,21px)/1.3 Manrope,sans-serif;quotes:"“" "”"}
+.bzt em{font-style:normal;color:rgba(255,255,255,.65);font-size:14px;margin-top:-4px}
+.bzf{margin-top:auto;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}.bzf b{font-weight:700}.bzf span{color:rgba(255,255,255,.8);font-weight:700;white-space:nowrap}
+.bzw{font-size:12.5px;color:rgba(255,255,255,.55);font-weight:600}.bzt:hover .bzw{color:#fff}
+.bzn{margin:14px 0 0;color:rgba(255,255,255,.55);font-size:13.5px}.bzn a{color:#fff;font-weight:700}
+.bzh{margin:clamp(44px,6vw,72px) 0 18px;font-size:clamp(22px,2.4vw,30px);color:#fff}
+.bzlp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:x}
+.bzlp li{position:relative;padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:grid;gap:6px}
+.bzlp li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:rgba(255,255,255,.45);font-weight:700;z-index:1}
+.bzlp li:last-child{background:rgba(53,169,59,.16);border-color:rgba(53,169,59,.5)}
+.bzlp i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#35a93b;color:#fff;font-weight:800;font-size:13px}
+.bzlp b{color:#fff;font-size:16px;line-height:1.3}.bzlp span{color:rgba(255,255,255,.65);font-size:13.5px;line-height:1.5}
+.bzim{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.bzim div{padding:22px;border-radius:18px;background:#fff;color:#1d1e1c}.bzim h4{margin:0 0 8px;font-size:17px}.bzim p{margin:0;color:#4a4b47;font-size:15px;line-height:1.6}
+@media(max-width:1000px){.bzv{grid-template-columns:repeat(2,1fr)}.bzlp{grid-template-columns:1fr}.bzlp li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%)}}
+@media(max-width:760px){.bz .bzst,.bzk,.bzim{grid-template-columns:1fr}.bzt{min-height:200px}}
+@media(max-width:520px){.bzv{grid-template-columns:1fr}.bzt{min-height:170px}}
+
+.bzcx{margin:-6px 0 18px;color:rgba(255,255,255,.7);max-width:62ch;font-size:15.5px;line-height:1.6}
+.bzc{columns:3 260px;column-gap:14px}
+.bzc figure{break-inside:avoid;margin:0 0 14px;padding:18px 20px;border-radius:20px 20px 20px 6px;background:#fff;color:#1d1e1c}
+.bzct{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#5b4bd6;background:#ece9ff;border-radius:99px;padding:3px 9px;margin-bottom:10px}
+.bzc blockquote{margin:0;font-size:17px;font-weight:700;line-height:1.4}
+.bzc figcaption{margin-top:6px;color:#5c5d58;font-size:14.5px;line-height:1.5}
+
+.lgr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+.lgr div{padding:22px;border-radius:18px;background:light-dark(#f6f6f3,#1a1b19);border:1px solid var(--line)}
+.lgr b{display:flex;gap:10px;align-items:center;font-size:17px}.lgr i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:13px;flex:none}
+.lgr p{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
+.lgl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.lgl figure{margin:0;padding:20px;border-radius:18px;background:light-dark(#fff,#1f201d);border:1px solid var(--line)}
+.lgl small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.lgl blockquote{margin:0;display:inline-block;padding:10px 14px;border-radius:10px;background:var(--lc);color:#fff;font-weight:700;font-size:17px;line-height:1.35}
+.lgl figure[style*="#f5c400"] blockquote{color:#1d1e1c}
+.lgl figcaption{margin-top:12px;color:var(--mute);font-size:14.5px;line-height:1.55}.lgl figcaption span{display:block;color:var(--ink);font-weight:700;margin-bottom:4px}
+.lgf{margin:clamp(20px,3vw,32px) 0 0;max-width:62ch;font-size:clamp(17px,1.6vw,20px);line-height:1.5;font-weight:600;border-left:3px solid #35a93b;padding-left:16px}
+@media(max-width:1100px){.lgl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.lgr{grid-template-columns:1fr}.lgl{grid-template-columns:1fr}}
+
+.tmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+.tmg small,.tms small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.tmd,.tmp{padding:24px;border-radius:20px;background:light-dark(#f6f6f3,#1a1b19);border:1px solid var(--line)}
+.tmd ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tmd li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.tma{grid-row:span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 15px Manrope,sans-serif;color:#fff;background:var(--ac)}
+.tmd b{font-size:15.5px;line-height:1.25}.tmd em{font-style:normal;color:var(--mute);font-size:13px}
+.tmd p{margin:18px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
+.tmp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tmp li{padding:14px 16px;border-radius:14px;background:light-dark(#fff,#232421);border:1px solid var(--line);display:grid;gap:4px}
+.tmp li:last-child:nth-child(odd){grid-column:1/-1}
+.tmp b{font-size:15.5px}.tmp span{color:var(--mute);font-size:14px;line-height:1.5}
+.tms{margin-top:14px;padding:24px;border-radius:20px;background:#1d1e1c;color:#ecece6}
+.tms h3{margin:0;font-size:20px;color:#fff}.tms>p{margin:8px 0 0;color:rgba(255,255,255,.7);max-width:70ch;font-size:15px;line-height:1.6}
+.tms ol{list-style:none;margin:20px 0 0;padding:0;display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.tms li{flex:1 1 120px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:2px}
+.tms li b{color:#fff;font-size:15px}.tms li span{color:rgba(255,255,255,.6);font-size:13px}
+.tms li.it{border-style:dashed}.tms li.dots{flex:0 0 auto;display:grid;place-items:center;background:none;border:0;color:rgba(255,255,255,.5);font-weight:800;letter-spacing:.15em}
+.tms li.s0{background:rgba(232,23,76,.18);border-color:rgba(232,23,76,.5)}.tms li.fin{flex:1.4 1 170px;background:#35a93b;border-color:#35a93b}.tms li.fin span{color:rgba(255,255,255,.9)}
+.tmn{margin:12px 0 0!important;font-size:13.5px!important;color:rgba(255,255,255,.55)!important}
+@media(max-width:900px){.tmg{grid-template-columns:1fr}}
+@media(max-width:560px){.tmd ul,.tmp ul{grid-template-columns:1fr}}
+
+.tms ol.tml{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px}
+.tml li{position:relative;padding:16px 18px!important}
+.tml li small{display:block;margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.tml li.fin small{color:rgba(255,255,255,.85)}
+.tml li span{font-size:13.5px!important;line-height:1.5}
+.tml li b{font-size:17px!important}
+.tml li.it small{color:#e8c766}
+.tmv{display:flex;gap:6px;margin-top:10px;font-style:normal}.tmv em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;border:1px dashed rgba(255,255,255,.35);color:rgba(255,255,255,.75)}
+.tml li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:rgba(255,255,255,.5);font-weight:700}
+@media(max-width:760px){.tms ol.tml{grid-template-columns:1fr}.tml li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-10px;transform:translate(50%,50%)}}
 </style>
 <div id="casepage" hidden></div>
 
@@ -1216,7 +1301,7 @@ const CS={
  proto:{t:["Try the journey","one tap at a time"],x:"Tap the pulsing dot on each screen, or use the arrows, to walk a merchant's path: finding Pochi on the My OneApp home, landing in one home for the business, checking the money and exploring everything else.",
   ch:[["Find Pochi","The smallest change with the biggest effect. Pochi Wallet now sits in Quick Actions on the My OneApp home, beside Send, Pay and Withdraw, where merchants already look every day."],["One home for the business","Pochi la Biashara brings payments and loans together: wallet balance and Fuliza up front, total collected today beside it, and the everyday actions in merchants' own words."],["Know your money","Insights split money in and money out by day, week or month: total received, the best and slowest days, and where spending went, with uncategorised payments easy to tidy up."],["Familiar everywhere else","Offers, Explore and Account follow the same patterns as M-PESA, so nothing feels new except what's useful: bundles for the business, Ziidi, Tuunza Mapato and support."]],
   s:[[0,"img/oneapp-home.jpg",779,289,357,"Pochi Wallet"],[1,"img/pochi-home.jpg",803,132,187,"View statements"],[2,"img/insights-in.jpg",1358,248,100,"Money Out"],[2,"img/insights-out.jpg",1438,190,1256,"Uncategorised"],[3,"img/offers.jpg",886,242,840,"Explore"],[3,"img/explore.jpg",803,312,760,"Account"],[3,"img/account.jpg",803,55,300,"Get help"]]}},
-"my-safari":{hero:["img/safari-intro.jpg","img/safari-overview.jpg","img/safari-summary.jpg"],plat:"My OneApp",time:"2026",team:"Product, data & engineering",role:"Product designer",
+"my-safari":{hero:["img/safari-intro.jpg","img/safari-overview.jpg","img/safari-summary.jpg"],plat:"My OneApp",time:"2026",team:"4 designers, 7 partner teams",role:"Product designer",
  sub:"Turning a year of Safaricom and M-PESA data into a story people want to share",
  intro:"My Safari 2026 is a Wrapped-style year in review inside My OneApp. It turns each customer's year with Safaricom and M-PESA into short, swipeable stories: the channel they used most, the money that came in, Bonga points, SMS, their top mini apps, their savings habits, and a persona that sums it all up.",
  hmw:"How might we turn a year of transactions into a moment that delights people, builds brand love and nudges healthier money habits?",
@@ -1226,7 +1311,48 @@ const CS={
  steps:[["Framing","Framing data positively by associating money spent with positive memories, so a year of spending reads as a year of living."],["Curiosity gap","Making people anticipate their results. Each story builds a moment of suspense before the reveal."],["Storytelling","Stories of how each customer's year was spent interacting with our products, and with us."],["Delighters","Presenting data in creative, fun ways: a boarding pass, a radio tuner, savings jars, and captions in Sheng and Swahili."]],
  ins:["The why","behind it"],insx:"Why a year in review is worth building for Safaricom and M-PESA customers.",
  insl:[["Engage","Customer engagement","A personalised way of engaging customers through a modern trend they already love."],["Learn","Data-driven decisions","Harvesting insights from the data and converting them into superb experiences and products."],["Grow","Cross-selling & upselling","Recommending products to customers based on their current patterns."]],
- feats:[["A door on the home screen","A bright banner on the My OneApp home invites people in with one tap: “Your Safari 2026 is here. Start my safari.”",["img/safari-home.jpg"]],["A personal opening","Every safari starts with the customer’s own name and a preview of the chapters ahead, from Voice & SMS and Data to M-PESA, savings and mini apps, so the curiosity starts before the first tap.",["img/safari-intro.jpg"]],["Your year, framed positively","The year opens as a boarding pass to a personal destination and closes with a persona like “The Hidden Fortune”, so money becomes identity and memory, not just numbers.",["img/safari-overview.jpg","img/safari-persona.jpg"]],["Curiosity before the reveal","A radio tuner scans STK, USSD, My Safaricom and My OneApp before locking in the channel you used most, so the answer lands as a payoff.",["img/safari-channels.jpg"]],["Money stories, told kindly","Money in and Bonga points are celebrated at every level: “Small Bonga, big potential” for a few hundred points, “You stacked Bonga like a pro” for thousands.",["img/safari-money-in.jpg","img/safari-bonga-low.jpg","img/safari-bonga.jpg"]],["Delighters everywhere","SMS sent, top mini apps and savings habits each get their own playful visual and a local caption, nudging people towards Ziidi, Pochi and saving.",["img/safari-sms.jpg","img/safari-top3.jpg","img/safari-savings.jpg"]],["The summary worth sharing","The safari ends on one card that rounds up the whole year: M-PESA transactions, data, calls, SMS, Bonga, age on network and favourite apps, under a persona title. Share my Safari sits at the top, built for the moment people want to post it.",["img/safari-summary.jpg"]]]},
+ feats:[["A door on the home screen","A bright banner on the My OneApp home invites people in with one tap: “Your Safari 2026 is here. Start my safari.”",["img/safari-home.jpg"]],["A personal opening","Every safari starts with the customer’s own name and a preview of the chapters ahead, from Voice & SMS and Data to M-PESA, savings and mini apps, so the curiosity starts before the first tap.",["img/safari-intro.jpg"]],["Your year, framed positively","The year opens as a boarding pass to a personal destination and closes with a persona like “The Hidden Fortune”, so money becomes identity and memory, not just numbers.",["img/safari-overview.jpg","img/safari-persona.jpg"]],["Curiosity before the reveal","A radio tuner scans STK, USSD, My Safaricom and My OneApp before locking in the channel you used most, so the answer lands as a payoff.",["img/safari-channels.jpg"]],["Money stories, told kindly","Money in and Bonga points are celebrated at every level: “Small Bonga, big potential” for a few hundred points, “You stacked Bonga like a pro” for thousands.",["img/safari-money-in.jpg","img/safari-bonga-low.jpg","img/safari-bonga.jpg"]],["Delighters everywhere","SMS sent, top mini apps and savings habits each get their own playful visual and a local caption, nudging people towards Ziidi, Pochi and saving.",["img/safari-sms.jpg","img/safari-top3.jpg","img/safari-savings.jpg"]],["The summary worth sharing","The safari ends on one card that rounds up the whole year: M-PESA transactions, data, calls, SMS, Bonga, age on network and favourite apps, under a persona title. Share my Safari sits at the top, built for the moment people want to post it.",["img/safari-summary.jpg"]]],
+ team:{t:["Built by","many hands"],ask:"Customers had been asking for their own Wrapped for the last couple of years, every time Spotify’s came round. My Safari is the answer, and it took a lot of people pulling in the same direction to get it shipped.",
+  d:[["Brandon Kahuho","Product designer","BK","#35a93b"],["Sheila Chege","Product designer","SC","#e8174c"],["Shyleen Mwadeghu","Product designer","SM","#1aa3ff"],["Alex Wokabi","Design Lead, Safaricom","AW","#f5a623"]],
+  dx:"Four of us designed it together, and worked across seven teams to push it from a long-standing customer ask to a feature in My OneApp.",
+  p:[["Senior leadership","Backed it as a brand moment and gave it the green light."],["Project managers","Kept scope, timelines and the many teams in step."],["Big Data","Turned a year of every customer’s activity into the numbers behind each story."],["Dev team","Built the stories, sharing and downloads into My OneApp."],["Brand","Shaped the look, voice and personas so it felt unmistakably Safaricom."],["Service design","Joined it up end to end, from the home banner to sharing and support."],["PR","Told the launch story, so people knew to go looking for their Safari."]],
+  sp:["About two months from design to launch"],
+  spx:"The idea wasn’t new: early designs had been on the go since 2024. Once it got the green light, it took about two months to go from design to launch, through numerous design sprints. Each round produced a new version, tested it and fed the learning into the next, until this one became the final version.",
+  tl:[["Since 2024","Early designs","Explorations kept the idea alive while customers kept asking.","s0"],["~2 months","Design sprints","Sprint, test, show the partner teams, refine. Version after version.","it"],["Launch","Final version","Shipped in My OneApp for 2026.","fin"]]},
+ lang:{t:["Spoken like","a Kenyan"],x:"Numbers are universal, but jokes aren’t. Every story pairs a clear English headline with a caption written the way people in Kenya actually talk and text: English, Swahili and Sheng in the same sentence, with references people recognise from their own phones and group chats.",
+  r:[["Code-switch like a group chat","Headlines and numbers stay in plain English so everyone can read them. The caption underneath switches into Swahili and Sheng, the way people mix languages in a WhatsApp message."],["Borrow what people already say","Lines riff on things Kenyans know by heart: the 52-week savings challenge, the classic “nitumie 2,000 urgently” text, the “God when” reply to someone else’s good news."],["Celebrate every number","Small numbers get warmth, not judgement. A few hundred Bonga points becomes progress, a quiet year becomes a hidden fortune. Nobody is made to feel broke."]],
+  l:[["Bonga points","Kila point ni progress","“Every point is progress”","For people with only a few hundred points, so a small number still feels like a win.","#6b6bd6"],
+     ["Money in","Hii ndio tunaita “God when” 😅","“This is what we call ‘God when’”","Uses the Kenyan online reply to someone’s good fortune, turned back on the customer.","#35a93b"],
+     ["Most-used channel","Locked in! Umepata. Umejijua. Respect.","“Locked in! You got it. You know yourself. Respect.”","The radio-tuner reveal ends on the kind of praise you’d hear from a friend.","#1d1e1c"],
+     ["Persona","Quiet, lakini pocket iko sawa 😉","“Quiet, but the pocket is doing fine”","Explains The Hidden Fortune persona in one line that sounds like a compliment.","#e8174c"],
+     ["Savings","Watu wa 52-week challenge tunawaona. Respect 🙌","“52-week challenge people, we see you. Respect”","Names a savings habit many Kenyans really do, so savers feel seen.","#35a93b"],
+     ["SMS sent","Hoping si nitumie 2,000 urgently 😅","“Hoping it wasn’t ‘send me 2,000 urgently’”","A nod to the most famous text in Kenya, which almost everyone has received.","#1aa3ff"],
+     ["Text messages","Your thumbs deserve leave","Kenyan English: ‘on leave’ is time off work","Even the English lines are local. Heavy texters are told their thumbs have earned a break.","#0b6fb8"],
+     ["Top mini apps","Hizi ndio hangout spots zako 🏠","“These are your hangout spots”","Turns a ranked list of Ziidi, Pochi and M-Shwari into the places you spend time.","#f5c400"]],
+  f:"It landed. When the cards were shared, people replied in the same mix of Sheng, Swahili and English, joking about their top 5 and their year as if a friend had written it."},
+ buzz:{t:["Shared,","not just seen"],x:"Soon after launch, people took their Safari to TikTok and Instagram. They posted their summary cards, reacted on camera to their own numbers and walked friends through how to find theirs. Creators and media picked it up too, and most of them sent people to the same place: My OneApp.",
+  st:[["56.3K","likes on one Instagram post sharing a customer’s Safari card"],["696","comments on that same post"],["30+","customer and creator posts in one TikTok search"]],
+  note:"Counts as shown on TikTok and Instagram on 30 December 2026.",
+  k:[["card","Posted the card","The summary card was built to share, and people posted it as is: “Job’s Safari 2026”, “Gladys’s Safari 2026”, each one an ad for the next person."],["react","Reacted on camera","People filmed themselves going through their year, laughing at what M-PESA knew about them, and asked friends what theirs said."],["explain","Showed others how","Creators, tech pages and radio explained what My Safari is and where to find it: inside My OneApp."]],
+  v:[["card","Nairobi Gossip Club","Safaricom has launched ‘My Safari 2026’, a Wrapped feature…","Shared with a customer’s Safari card","56.3K","https://www.instagram.com/p/DhP6r6kIFao/","ig"],
+     ["react","Dagy Bassman","MPESA just exposed my entire life! 😭😂","","5,572","@dagy.bassman/video/7722232452067921173"],
+     ["react","hectic","hii ita sumbua hii","“This one’s going to cause trouble”","7,425","@hectic_ceco/video/7722148172809735430"],
+     ["card","Inspo by Jonny","Zenu zinasema nini 😂😂😂","“What do yours say?”","632","@styleinspobyjonny/video/7722227480752360712"],
+     ["react","gk_njeri","In my brokest year? I am surprised 🫢","","577","@gk_njeri/video/7722134583084371207"],
+     ["explain","Jeff Kuria","Safaricom has launched #MySafari, a personalised year-in-review…","","11.4K","@jeffkuria01/video/7722096582308433204"],
+     ["explain","Techish Kenya","Safaricom has its own Wrapped now… and it’s inside My OneApp.","","1,712","@techishkenya/video/7721830037669809416"],
+     ["explain","Swahilipot FM","Have you checked your digital footprint yet?","","129","@swahilipotfm91.7/video/7722424125368651026"]],
+  cmt:{h:"What people said in the comments",x:"A few of the 696 comments on that Instagram post. Even the jokes show people digging into their own numbers, and some went looking for the app.",
+   l:[["Ni mimi yangu haileti ama juu situmiangi ako ka app?","“Is it just me, or is mine not showing because I don’t use that app?”","Looking for it in the app"],
+      ["Hii information inapatikana kwa iPhone owners ama rada niaje?","“Is this only for iPhone owners, or what’s the deal?”","Looking for it in the app"],
+      ["Msee wa mayai anafanya nini top 5 like rada 😂","“What’s the egg guy doing in my top 5? 😂”","Reacting to their year"],
+      ["Am a millionaire 😂 with no coin 😮","","Reacting to their year"],
+      ["Aki ChatGPT itahema this week 💯🤣","“ChatGPT is going to be out of breath this week”","Digging into the numbers"],
+      ["They should include the cost we spent on sending money 😂","","Asking for more"],
+      ["Rada ya kila msee kucopy Spotify 💔","“So everyone’s copying Spotify now? 💔”","Comparing it to Spotify Wrapped"]]},
+  more:"https://www.tiktok.com/search?q=my%20safari",
+  loop:[["See a friend’s card","on TikTok, WhatsApp or Instagram"],["“How do I get mine?”","explainers point to My OneApp"],["Download or update","My Safari lived in the latest version"],["Open My Safari","from the banner on the home screen"],["Share their own card","and the loop starts again"]],
+  imp:[["More downloads of My OneApp","Seeing friends’ cards and creators’ walkthroughs sent new people to download My OneApp to find their own Safari."],["More people on the latest, more secure version","My Safari only lived in the newest release, so curiosity moved existing users to update, onto the version with the latest security improvements."],["Reach the brand didn’t pay for","Every shared card carried the My Safari look and the My OneApp name to people who hadn’t opened the app yet."]]}},
 "tuunza-mapato":{hero:["img/tm-confirm.jpg","img/tm-home.jpg","img/tm-success.jpg"],plat:"My OneApp mini app, from USSD *334#",time:"2025",team:"Product, engineering & insurance partner",role:"Product designer",
  sub:"Moving an insurance product from USSD into a mini app on My OneApp",
  intro:"Tuunza Mapato is an affordable insurance plan from Safaricom for small business owners. It pays a cash benefit for every night in hospital, to replace lost income, plus funeral support for the family. It launched on USSD, four menus deep on *334#. I designed its move into a mini app on My OneApp: auditing every USSD journey, mapping the new user flows and restructuring the information architecture around the customer's cover.",
@@ -1316,6 +1442,24 @@ const AVS={
  cap:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#c4f1d6"/><path d="M12 64c1-12 9-18 20-18s19 6 20 18z" fill="#2446d8"/><path d="M27 40h10v8a5 5 0 0 1-10 0z" fill="#6b4228"/><ellipse cx="32" cy="31" rx="11" ry="12.5" fill="#7a4a2c"/><path d="M20 26c0-8 5-13 12-13s12 5 12 13z" fill="#1f8a3c"/><path d="M30 25h20a3 3 0 0 1 0 4H30z" fill="#17692e"/><circle cx="32" cy="14" r="1.6" fill="#f6c744"/><circle cx="27.5" cy="32" r="1.6" fill="#1d1410"/><circle cx="36.5" cy="32" r="1.6" fill="#1d1410"/><path d="M27 39q5 3.5 10 0" fill="none" stroke="#1d1410" stroke-width="1.6" stroke-linecap="round"/><path d="M24 38q8 9 16 0" fill="none" stroke="#2a1a10" stroke-width="1.2" opacity=".5"/></svg>`,
  family:`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffd6c2"/><path d="M2 64c1-10 6-15 14-15s13 5 14 15z" fill="#d9446b"/><circle cx="16" cy="38" r="8" fill="#8a5634"/><path d="M8 37c0-7 4-10 8-10s8 3 8 10c-2-3-5-4-8-4s-6 1-8 4z" fill="#1d1410"/><path d="M34 64c1-10 6-15 14-15s13 5 14 15z" fill="#1f8a3c"/><circle cx="48" cy="38" r="8" fill="#6b4228"/><path d="M40 36c0-6 4-9 8-9s8 3 8 9c-2-2-4-3-8-3s-6 1-8 3z" fill="#1d1410"/><path d="M22 64c0-7 4-11 10-11s10 4 10 11z" fill="#f6c744"/><circle cx="32" cy="45" r="6.5" fill="#7a4a2c"/><path d="M25.5 44c0-5 3-7.5 6.5-7.5s6.5 2.5 6.5 7.5c-2-2-4-2.5-6.5-2.5s-4.5.5-6.5 2.5z" fill="#1d1410"/><circle cx="13.5" cy="38.5" r="1.1"/><circle cx="18.5" cy="38.5" r="1.1"/><circle cx="45.5" cy="38.5" r="1.1"/><circle cx="50.5" cy="38.5" r="1.1"/><circle cx="30" cy="45.5" r="1"/><circle cx="34" cy="45.5" r="1"/></svg>`};
 const avOf=(w,i)=>AVS[w[3]]||Object.values(AVS)[i%3];
+const teamHTML=T=>`<section class="lb tm"><div class="wrap"><div class="two"><h2>${T.t[0]}<span>${T.t[1]}</span></h2><p class="ft">${T.ask}</p></div>
+ <div class="tmg"><div class="tmd"><small>The design team</small><ul>${T.d.map(x=>`<li><span class="tma" style="--ac:${x[3]}">${x[2]}</span><b>${x[0]}</b><em>${x[1]}</em></li>`).join("")}</ul><p>${T.dx}</p></div>
+ <div class="tmp"><small>Working with</small><ul>${T.p.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ul></div></div>
+ <div class="tms"><h3>${T.sp[0]}</h3><p>${T.spx}</p><ol class="tml">${T.tl.map(x=>`<li class="${x[3]}"><small>${x[0]}</small><b>${x[1]}</b><span>${x[2]}</span>${x[3]==="it"?`<i class="tmv" aria-hidden="true"><em>v1</em><em>v2</em><em>v3</em><em>···</em></i>`:""}</li>`).join("")}</ol></div></div></section>`;
+const langHTML=L=>`<section class="lb lgs"><div class="wrap"><div class="two"><h2>${L.t[0]}<span>${L.t[1]}</span></h2><p class="ft">${L.x}</p></div>
+ <div class="lgr">${L.r.map((x,i)=>`<div><b><i>${i+1}</i>${x[0]}</b><p>${x[1]}</p></div>`).join("")}</div>
+ <div class="lgl">${L.l.map(x=>`<figure style="--lc:${x[4]}"><small>${x[0]}</small><blockquote lang="sw">${x[1]}</blockquote><figcaption><span>${x[2]}</span>${x[3]}</figcaption></figure>`).join("")}</div>
+ <p class="lgf">${L.f}</p></div></section>`;
+const buzzHTML=B=>{const KC={card:["#e8174c","Posted the card"],react:["#f5a623","Reacted"],explain:["#1aa3ff","Explained"]};
+ return `<section class="dk bz"><div class="wrap"><div class="two"><h2>${B.t[0]}<span>${B.t[1]}</span></h2><p class="ft">${B.x}</p></div>
+ <div class="bzst">${B.st.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+ <div class="bzk">${B.k.map(x=>`<div style="--kc:${KC[x[0]][0]}"><h3><i></i>${x[1]}</h3><p>${x[2]}</p></div>`).join("")}</div>
+ <div class="bzv" role="list">${B.v.map(x=>`<a role="listitem" class="bzt" style="--kc:${KC[x[0]][0]}" href="${x[5].startsWith("http")?x[5]:"https://www.tiktok.com/"+x[5]}" target="_blank" rel="noopener"><span class="bzl">${KC[x[0]][1]}</span><q>${x[2]}</q>${x[3]?`<em>${x[3]}</em>`:""}<span class="bzf"><b>${x[1]}</b><span>♥ ${x[4]}</span></span><span class="bzw">${x[6]==="ig"?"View on Instagram ↗":"Watch on TikTok ↗"}</span></a>`).join("")}</div>
+ <p class="bzn">${B.note} <a href="${B.more}" target="_blank" rel="noopener">See more on TikTok ↗</a></p>
+ ${B.cmt?`<h3 class="bzh">${B.cmt.h}</h3><p class="bzcx">${B.cmt.x}</p><div class="bzc">${B.cmt.l.map(c=>`<figure><span class="bzct">${c[2]}</span><blockquote lang="${c[1]?"sw":"en"}">${c[0]}</blockquote>${c[1]?`<figcaption>${c[1]}</figcaption>`:""}</figure>`).join("")}</div><p class="bzn">Instagram comments, shown without usernames. Translations are mine.</p>`:""}
+ <h3 class="bzh">How sharing pulled people into My OneApp</h3>
+ <ol class="bzlp">${B.loop.map((x,i)=>`<li><i>${i+1}</i><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol>
+ <div class="bzim">${B.imp.map(x=>`<div><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join("")}</div></div></section>`};
 const renderCase=id=>{const p=all.find(x=>x.id===id),c=CS[id],i=all.indexOf(p),n=all[(i+1)%all.length];
  const pos=c.hero.length===3?["l","c","r"]:c.hero.length===2?["l","c"]:["c"];
  const back=["#work","All work"];
@@ -1331,8 +1475,8 @@ const renderCase=id=>{const p=all.find(x=>x.id===id),c=CS[id],i=all.indexOf(p),n
  ${c.ia?`<section class="lb"><div class="wrap"><div class="two"><h2>${c.ia.t[0]}<span>${c.ia.t[1]}</span></h2><p class="ft">${c.ia.x}</p></div><div class="iat2"><div class="iar2">${c.ia.root}</div><div class="iag">${c.ia.l.map((col,i)=>`<div class="igp" style="--c:${["#f6c744","#f4c3ef","#91c7f8","#ffb48a","#c9b8ff","#c4f1d6"][i%6]}"><div class="ib">${col[0]}</div>${col.slice(1).map(x=>`<div class="ic">${x}</div>`).join("")}</div>`).join("")}</div><svg class="ias" aria-hidden="true"></svg></div></div></section>`:""}
  ${c.ds?`<section class="lb"><div class="wrap"><div class="two"><h2>${c.ds.t[0]}<span>${c.ds.t[1]}</span></h2><p class="ft">${c.ds.x}</p></div><div class="dsb"><div class="dsp"><div class="dsk"><span style="background:#35a93b"></span><span style="background:#e8174c"></span><span style="background:linear-gradient(90deg,#1aa3ff,#00e05a)"></span><span style="background:#f5f5f3;border:1px solid #e2e2dc"></span><span style="background:#1d1e1c"></span></div><div class="dsc"><div class="cap"><i></i><i></i><i></i><em></em><b>×</b></div><button type="button" tabindex="-1" class="dbtn">Buy Cover</button><div class="chips2"><span class="ok">Active</span><span class="bad">Expired</span></div><div class="pinr">${[1,1,1,0].map(f=>`<i class="${f?"f":""}"></i>`).join("")}</div></div></div><div class="dsl">${c.ds.l.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}</div></div></div></section>`:""}
  ${c.sol?`<section class="lb"><div class="wrap"><div class="two"><h2>${c.sol.t[0]}<span>${c.sol.t[1]}</span></h2><p class="ft">${c.sol.x}</p></div><div class="sol"><div class="sh"><span>Problem</span><span>What we learned</span><span>Design decision</span><span>Screen</span></div>${c.sol.l.map((r,i)=>`<div class="sr"><b><em>0${i+1}</em>${r[0]}</b><p>${r[1]}</p><p class="dd">${r[2]}</p><span class="sc">${r[3]}</span></div>`).join("")}</div></div></section>`:""}
- ${c.obj?`<section class="lb obj"><div class="wrap two"><h2>${c.obj.t[0]}<span>${c.obj.t[1]}</span></h2><div><p class="big">${c.obj.x}</p><p class="ft" style="margin-top:18px">${c.obj.f}</p></div></div></section>`:""}
- ${c.ux?uxHTML(c.ux):""}${c.res?`<section class="lb rs"><div class="wrap"><div class="two"><h2>${c.res.t[0]}<span>${c.res.t[1]}</span></h2><p class="ft">${c.res.x}</p></div><div class="pls">${c.res.l.map((r,q)=>{const k=[["#dff3e4","#1f8a3c"],["#ece9ff","#5b4bd6"],["#dcf4fb","#0a7fa6"]][q%3];return `<article class="plc rsc" style="--pb:${k[0]};--pa:${k[1]}"><div class="plm"><b class="rsn">${c.res.up===false?"":"↑ "}${r[0]}</b></div><h3>${r[1]}</h3><div class="plf"><div>${r[2]}<i></i></div></div></article>`}).join("")}</div></div></section>`:""}${c.proto?protoHTML(c.proto):""}${(c.feats||[]).map((f,j)=>{const ks=Array.isArray(f[2])?f[2]:[f[2]];const tiles=ks.length>1?ks.map((k,q)=>`<div class="fxt${q%2?" alt":""}">${ph(k,"")}</div>`).join(""):`<div class="fxt">${ph(ks[0],"")}</div><div class="fxt zoom">${ph(ks[0],"")}</div>`;return `<section class="dk"><div class="wrap"><div class="two"><h2>Feature #${j+1}<span>${f[0]}</span></h2><p class="ft">${f[1]}</p></div><div class="fx${ks.length>2?" fx3":""}">${tiles}</div></div></section>`}).join("")}
+ ${c.team?teamHTML(c.team):""}${c.obj?`<section class="lb obj"><div class="wrap two"><h2>${c.obj.t[0]}<span>${c.obj.t[1]}</span></h2><div><p class="big">${c.obj.x}</p><p class="ft" style="margin-top:18px">${c.obj.f}</p></div></div></section>`:""}
+ ${c.ux?uxHTML(c.ux):""}${c.res?`<section class="lb rs"><div class="wrap"><div class="two"><h2>${c.res.t[0]}<span>${c.res.t[1]}</span></h2><p class="ft">${c.res.x}</p></div><div class="pls">${c.res.l.map((r,q)=>{const k=[["#dff3e4","#1f8a3c"],["#ece9ff","#5b4bd6"],["#dcf4fb","#0a7fa6"]][q%3];return `<article class="plc rsc" style="--pb:${k[0]};--pa:${k[1]}"><div class="plm"><b class="rsn">${c.res.up===false?"":"↑ "}${r[0]}</b></div><h3>${r[1]}</h3><div class="plf"><div>${r[2]}<i></i></div></div></article>`}).join("")}</div></div></section>`:""}${c.proto?protoHTML(c.proto):""}${(c.feats||[]).map((f,j)=>{const ks=Array.isArray(f[2])?f[2]:[f[2]];const tiles=ks.length>1?ks.map((k,q)=>`<div class="fxt${q%2?" alt":""}">${ph(k,"")}</div>`).join(""):`<div class="fxt">${ph(ks[0],"")}</div><div class="fxt zoom">${ph(ks[0],"")}</div>`;return `<section class="dk"><div class="wrap"><div class="two"><h2>Feature #${j+1}<span>${f[0]}</span></h2><p class="ft">${f[1]}</p></div><div class="fx${ks.length>2?" fx3":""}">${tiles}</div></div></section>`}).join("")}${c.lang?langHTML(c.lang):""}${c.buzz?buzzHTML(c.buzz):""}
  <section class="wrap nx"><a href="#${n.id}"><div><small>Next project</small><h2>${n.name}${nxa}</h2><p>${n.sum}</p></div>${tile(n)}</a></section>`;
 };
 const home=document.getElementById("home"),abp=document.getElementById("aboutpage");
